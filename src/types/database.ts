@@ -157,6 +157,7 @@ export interface Database {
         id: boolean;
         store_name: string;
         contact_email: string | null;
+        order_notification_email: string | null;
         phone: string | null;
         address: string | null;
         currency_code: string;

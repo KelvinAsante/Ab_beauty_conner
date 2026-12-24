@@ -1857,6 +1857,7 @@ export function AdminSettings() {
       await updateStoreSettings({
         store_name: form.store_name,
         contact_email: form.contact_email || null,
+        order_notification_email: form.order_notification_email || null,
         phone: form.phone || null,
         address: form.address || null,
         currency_code: STORE_CURRENCY,
@@ -1906,6 +1907,19 @@ export function AdminSettings() {
                   value={form.contact_email || ""}
                   onChange={(event) =>
                     setForm({ ...form, contact_email: event.target.value })
+                  }
+                />
+              </label>
+              <label>
+                Order notification email
+                <input
+                  type="email"
+                  value={form.order_notification_email || ""}
+                  onChange={(event) =>
+                    setForm({
+                      ...form,
+                      order_notification_email: event.target.value,
+                    })
                   }
                 />
               </label>

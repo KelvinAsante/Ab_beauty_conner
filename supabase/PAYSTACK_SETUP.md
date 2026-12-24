@@ -16,6 +16,8 @@ In Paystack, start with a test secret key. Add it and the public site origin to 
 
 - `PAYSTACK_SECRET_KEY`: Paystack test secret key (later replace with the live key)
 - `SITE_URL`: public origin of the site, for example `https://your-store.example`
+- `RESEND_API_KEY`: Resend API key used for new-order notifications
+- `ORDER_EMAIL_FROM`: sender address verified with Resend, for example `AB Beauty Conner <orders@your-verified-domain.com>`
 
 `SITE_URL` must not include a trailing slash. The payment callback is `${SITE_URL}/payment/return`.
 
@@ -26,6 +28,8 @@ npx supabase functions deploy initialize-paystack
 npx supabase functions deploy verify-paystack
 npx supabase functions deploy paystack-webhook
 ```
+
+Apply the order notification email migration, then set the notification recipient in Admin → Store settings → Order notification email. The address can be different from the public contact email. Notifications are sent after the Paystack checkout session is created and are labeled as awaiting payment; email delivery failures are logged and do not interrupt checkout.
 
 The webhook function disables JWT verification in `supabase/config.toml`; it authenticates Paystack requests using the HMAC signature header instead.
 

@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.0";
 import { corsHeaders, errorMessage, jsonResponse } from "../_shared/http.ts";
+import { sendOrderNotification } from "../_shared/order-email.ts";
 import { paystackRequest } from "../_shared/paystack.ts";
 
 Deno.serve(async (request) => {
@@ -77,6 +78,14 @@ Deno.serve(async (request) => {
           }),
         },
       );
+      const admin = createClient(supabaseUrl, serviceRoleKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      try {
+        await sendOrderNotification(admin, String(order.id));
+      } catch (emailError) {
+        console.error("Order notification email failed:", errorMessage(emailError));
+      }
       return jsonResponse({ authorization_url: transaction.authorization_url });
     } catch (error) {
       const admin = createClient(supabaseUrl, serviceRoleKey, {
